@@ -108,13 +108,18 @@ const areas = [...new Set(data.projects.map((p) => p.area).filter(Boolean))].map
               <li class="proj" data-area={p.area}>
                 <details>
                   <summary class="proj-row">
+                    <span class="proj-top">
+                      <span class="proj-area">{p.area}</span>
+                      {p.date && <span class="proj-date">{p.date}</span>}
+                    </span>
                     <span class="proj-name">{p.name}</span>
-                    {p.metric && <span class="proj-metric">{p.metric}</span>}
-                    {p.date && <span class="proj-date">{p.date}</span>}
-                    <span class="proj-arrow" aria-hidden="true"><Icon name="arrow" size={14} /></span>
+                    <span class="proj-lede">{p.lede}</span>
+                    <span class="proj-foot">
+                      {p.metric && <span class="proj-metric">{p.metric}</span>}
+                      <span class="proj-arrow" aria-hidden="true"><span class="more-open">Details</span><span class="more-close">Less</span><Icon name="arrow" size={14} /></span>
+                    </span>
                   </summary>
                   <div class="proj-body">
-                    <p>{p.lede}</p>
                     <ul class="tags" aria-label="Tools">
                       {p.tags.map((t) => <li>{t}</li>)}
                     </ul>
