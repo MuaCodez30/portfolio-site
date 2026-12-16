@@ -35,7 +35,7 @@ GROUP BY Producer, CountryOfOrigin;
 SELECT Region, Variety, AVG(TotalCupPoints) AS orta_TotalCupPoints
 FROM ARABICA_COFFEE
 GROUP BY Region, Variety
-HAVING AVG(TotalCupPoints) BETWEEN 80 AND 85;
+HAVING AVG(TotalCupPoints) >= 80 AND AVG(TotalCupPoints) <= 85;
 
 -- 8. Species və AltitudeHighMeters üzrə fərqli Owner sahiblərinin sayını hesablayın.
 SELECT Species, AltitudeHighMeters, COUNT(DISTINCT Owner) AS ferqli_Owner_sayi
@@ -149,9 +149,9 @@ FROM ARABICA_COFFEE
 GROUP BY CountryOfOrigin, Region;
 
 -- 30. Son istifadə tarixi 2018-ci ildə bitən partiyalar üçün FarmName və Variety üzrə Moisture dəyərlərinin ortalamasını hesablayın.
--- "Son istifadə tarixi" is the Expiration column; YEAR() takes the year from the date so we keep only 2018.
--- "Son istifadə tarixi" Expiration sütunudur; YEAR() tarixdən ili götürür və yalnız 2018-i saxlayırıq.
+-- "Son istifadə tarixi" is the Expiration column, so we keep dates from 1 Jan 2018 up to the end of 2018.
+-- "Son istifadə tarixi" Expiration sütunudur, ona görə 1 yanvar 2018-dən 2018-in sonuna qədər olan tarixləri saxlayırıq.
 SELECT FarmName, Variety, AVG(Moisture) AS orta_Moisture
 FROM ARABICA_COFFEE
-WHERE YEAR(Expiration) = 2018
+WHERE Expiration >= '2018-01-01' AND Expiration < '2019-01-01'
 GROUP BY FarmName, Variety;
